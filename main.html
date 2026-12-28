@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projeto ITA 2028</title>
+<meta name="claude:search" content="Plano de estudos para o vestibular do ITA em Matemática, Física e Química, com calendário diário de 2027 a 2028, cronômetro, caderno de erros, banco de questões e backup em JSON.">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--mut:#5b6785;--line:#d5ddec;--m:#2459d3;--f:#0b8fa8;--q:#23864a;--bad:#b3362b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1424;--card:#16203a;--ink:#e8edf8;--mut:#9aa8c7;--line:#2b3859;--m:#6f9bff;--f:#3cc6df;--q:#54c37c;--bad:#ff8a7d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1424;--card:#16203a;--ink:#e8edf8;--mut:#9aa8c7;--line:#2b3859;--m:#6f9bff;--f:#3cc6df;--q:#54c37c;--bad:#ff8a7d}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:16px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:14px 0 8px}
+nav,.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px;max-width:100%}
+button{cursor:pointer}button.on{background:var(--ink);color:var(--bg)}
+textarea{width:100%;box-sizing:border-box}input[type=number]{width:76px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.s0{border-left:5px solid var(--m)}.s1{border-left:5px solid var(--f)}.s2{border-left:5px solid var(--q)}
+.mut{color:var(--mut);font-size:13px}.bad{color:var(--bad)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.strip{display:flex;flex-wrap:wrap;gap:2px}.strip b{width:9px;height:9px;background:var(--line);cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cal button{min-height:54px;padding:3px;font-size:12px;text-align:left}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:2px}
+a{color:var(--m)}summary{cursor:pointer}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+</head><body><main id="app">Carregando…</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+/* ===== 1. DADOS ===== */
+const S=["Matemática","Física","Química"],C=["var(--m)","var(--f)","var(--q)"];
+/* início, fim, h úteis, sábado, domingo, horas Mat, Fís, Quí */
+const P=[["2027-01-02","2027-02-01",4.5,4.5,2,52,52,23],["2027-02-02","2027-07-14",2,5,4,183,183,75],["2027-07-15","2027-07-31",4.5,4.5,2,30,30,11.5],["2027-08-01","2027-12-19",2,5,3,153,153,57],["2027-12-20","2028-01-31",4.5,4.5,2,75,75,28.5],["2028-02-01","2028-07-31",2,5,4,207,207,80]];
+const M=(...a)=>a.map(x=>{const[n,l]=x.split(":");return{n,l:l.split(";")}});
+const T=[
+M("Fundamentos I:Operações e frações;Potências, raízes e racionalização;Razões e proporções;Produtos notáveis e fatoração;Expressões algébricas",
+"Trigonometria I:Razões trigonométricas;Círculo trigonométrico;Redução de arcos;Identidades fundamentais",
+"Fundamentos II:Equações e inequações;Sistemas de equações;Módulo;Substituições;Desigualdades algébricas",
+"Conjuntos e números:Operações entre conjuntos;Conjuntos numéricos e cardinalidade;Divisibilidade e primos;MDC, MMC e fatoração;Congruências;Diofantinas;Indução;Princípio das gavetas",
+"Funções:Domínio e imagem;Afins e quadráticas;Modulares;Compostas e inversas;Injetividade e bijetividade;Paridade e periodicidade;Transformações de gráficos;Exponenciais;Logaritmos;Equações funcionais;Parâmetros;Máximos e mínimos",
+"Trigonometria II:Soma e diferença de arcos;Arco duplo e metade;Prostaférese;Equações trigonométricas;Inequações trigonométricas;Leis dos senos e cossenos;Parâmetros e identidades avançadas",
+"Sequências:PA e PG;Recorrências;Somatórios;Séries geométricas;Somas telescópicas e indução",
+"Geometria plana:Congruência e semelhança;Relações métricas;Áreas;Polígonos regulares;Circunferência e potência de ponto;Pontos notáveis;Quadriláteros cíclicos;Ceva e Menelau;Stewart e Ptolomeu;Construções e demonstrações",
+"Números complexos:Forma algébrica e conjugado;Argand-Gauss e módulo;Forma trigonométrica;Moivre;Raízes da unidade;Equações complexas;Lugares geométricos e polígonos",
+"Polinômios:Operações e divisão;Teorema do resto e Briot-Ruffini;TFA e multiplicidade;Girard;Recíprocas e transformações;Raízes, parâmetros e identidades",
+"Matrizes e sistemas:Operações;Inversa;Determinantes;Cofatores e determinantes especiais;Escalonamento e Cramer;Sistemas paramétricos",
+"Combinatória e probabilidade:Contagem;Permutações e circulares;Arranjos e combinações;Inclusão-exclusão e complementar;Distribuição de objetos;Binômio e identidades;Probabilidade condicional;Independência e Bayes",
+"Geometria espacial:Retas, planos, ângulos e distâncias;Poliedros e Euler;Prismas e pirâmides;Cilindros, cones e esferas;Troncos e secções;Inscrição, circunscrição e otimização",
+"Geometria analítica:Pontos e retas;Distâncias, paralelas e perpendiculares;Circunferências e tangência;Elipse;Hipérbole;Parábola;Lugares geométricos e parâmetros"),
+M("Fundamentos:SI e notação científica;Algarismos significativos e incertezas;Análise dimensional;Gráficos;Modelagem;Escalares e vetores;Decomposição vetorial;Produto escalar",
+"Cinemática:MRU;MUV e equações horárias;Gráficos cinemáticos;Encontro e ultrapassagem;Movimento relativo e referenciais;Velocidade média;Queda livre;Lançamentos;Lançamento em plano inclinado;Movimento circular;Composição de movimentos",
+"Dinâmica:Leis de Newton e diagramas;Tração, normal e planos;Atrito;Blocos, polias e vínculos;Atwood e cunhas;Referenciais acelerados;Dinâmica circular;Molas e resistência do meio",
+"Trabalho e energia:Trabalho e potência;Energias e conservação;Forças dissipativas;Gráficos e estabilidade",
+"Impulso e colisões:Impulso e momento linear;Centro de massa;Colisões e restituição;Explosões;Referencial do CM e colisões sucessivas",
+"Estática e rotação:Torque e equilíbrio;Tombamento e deslizamento;Momento de inércia;Rolamento;Momento angular",
+"Gravitação:Lei universal, campo e potencial;Kepler;Órbitas e escape;Transferências orbitais",
+"Fluidos:Pressão e Stevin;Pascal e Arquimedes;Fluidos acelerados;Continuidade;Bernoulli e Torricelli",
+"Termologia:Escalas e dilatação;Calorimetria e fases;Transferência de calor;Gases e teoria cinética;Transformações e 1ª lei;2ª lei, máquinas e Carnot;Entropia",
+"MHS:Equações e fase;Massa-mola;Pêndulos e energia;Superposição e ressonância",
+"Ondas:Equação de onda;Reflexão, refração e difração;Interferência e batimentos;Cordas e tubos;Doppler;Intensidade sonora",
+"Óptica:Reflexão e espelhos;Refração, lâminas e prismas;Lentes e associações;Instrumentos;Young, difração e polarização",
+"Eletrostática:Eletrização e Coulomb;Campo elétrico;Potencial e energia;Condutores;Capacitores e dielétricos;Cargas em movimento",
+"Eletrodinâmica:Corrente, resistividade e Ohm;Resistores e potência;Geradores e receptores;Kirchhoff e Wheatstone;Simetria e redes;Circuitos RC (complementar)",
+"Eletromagnetismo:Campo de correntes, espiras e solenoides;Força de Lorentz;Trajetórias de cargas;Faraday e Lenz;Indutância;Ondas eletromagnéticas",
+"Física moderna:Corpo negro;Efeito fotoelétrico;Dualidade e incerteza;Bohr e espectros;Lorentz, tempo e espaço;Velocidades e Doppler relativísticos;Massa, energia e momento"),
+M("Geral e inorgânica:Método, matéria e estados;Misturas, coloides e separação;Modelos e números quânticos;Distribuição e propriedades periódicas;Ligações;Geometria e polaridade;Forças intermoleculares;Funções inorgânicas;Reações e balanceamento;Radioatividade",
+"Estequiometria e soluções:Mol e massas;Reagente limitante, pureza e rendimento;Reações sucessivas e múltiplas;Gases e pressões parciais;Concentrações e misturas;Solubilidade e condutividade;Propriedades coligativas",
+"Físico-química:Termoquímica, Hess e ligação;Entropia e Gibbs;Cinética e ordem;Arrhenius, mecanismos e catálise;Equilíbrio e Le Chatelier;pH e equilíbrio iônico;Tampão e hidrólise;Kps e titulações;Oxirredução;Pilhas e Nernst;Eletrólise e Faraday;Corrosão e baterias",
+"Orgânica e ambiental:Cadeias e hibridização;Funções e nomenclatura;Isomeria e quiralidade;Acidez, basicidade e propriedades;Adição, eliminação e substituição;Oxirredução orgânica;Aromáticos;Esterificação e hidrólise;Polímeros;Proteínas, enzimas e aminoácidos;Carboidratos, lipídeos e ácidos nucleicos;Ciclos biogeoquímicos e poluição")];
+const FLAT=T.map(m=>m.flatMap(x=>x.l.map((n,i)=>({n,m:x.n,pre:i?x.l[i-1]:null}))));
+const MAT=["Iezzi, Fundamentos de Matemática Elementar","Tópicos de Física (Helou, Gualter e Newton)","Feltre, Química; Atkins, Princípios de Química"];
+const Q0=[["ITA",2026,"1ª",3,0,"Matrizes e sistemas"],["ITA",2026,"1ª",4,0,"Números complexos"],["ITA",2026,"1ª",13,1,"Fundamentos"],["ITA",2026,"1ª",14,1,"Cinemática"],["ITA",2026,"1ª",25,2,"Físico-química"],["IME","2026/2027","1ª",3,0,"Polinômios"],["IME","2026/2027","1ª",17,1,"Gravitação"]].map((q,i)=>({id:"q"+i,inst:q[0],ano:q[1],fase:q[2],num:q[3],s:q[4],mod:q[5],res:true,status:"pendente",nota:"Informada por você; conferir no caderno"}));
+const ERR=["Conceitual","Interpretação","Algébrico","Cálculo","Estratégia","Atenção","Pré-requisito","Tempo excessivo"];
+
+/* ===== 2. MOTOR DO CRONOGRAMA ===== */
+const DAY=864e5,ts=s=>Date.parse(s+"T00:00:00Z"),iso=t=>new Date(t).toISOString().slice(0,10),br=d=>d.split("-").reverse().join("/");
+function build(){
+ const days=[],by={},cum=[[0,0],[0,0],[0,0]],first={},seen={};
+ const tot=[0,1,2].map(s=>[P.slice(0,4),P.slice(4)].map(a=>a.reduce((n,p)=>n+p[5+s],0)));
+ const sims=new Set(["2027-01-02","2027-07-17","2027-07-24","2027-07-31"]);
+ for(let m=1;m<12;m++)if(m!==6){let t=Date.UTC(2027,m,1);while(new Date(t).getUTCDay()!==6)t+=DAY;sims.add(iso(t))}
+ for(let t=ts("2027-12-25");t<=ts("2028-07-31");t+=14*DAY)sims.add(iso(t));
+ P.forEach((p,st)=>{
+  const total=[0,1,2].map(s=>p[5+s]*2),rem=[...total],pass=st<4?0:1;
+  for(let t=ts(p[0]);t<=ts(p[1]);t+=DAY){
+   const date=iso(t),w=new Date(t).getUTCDay(),h=w===6?p[3]:w===0?p[4]:p[2],got=[0,0,0];
+   let left=h*2;
+   while(left>0){
+    let best=-1,score=-1;
+    rem.forEach((r,i)=>{const v=r/total[i]-(got[i]?1:0)*.5;if(r>0&&v>score){score=v;best=i}});
+    if(best<0)break;const b=Math.min(3,left,rem[best]);got[best]+=b;rem[best]-=b;left-=b;
+   }
+   const sim=sims.has(date);
+   const ses=got.map((g,s)=>{if(!g)return null;const hr=g/2,list=FLAT[s],
+     i=Math.min(list.length-1,Math.floor((cum[s][pass]+hr/2)/tot[s][pass]*list.length)),c=list[i],k=s+":"+c.n;
+    cum[s][pass]+=hr;seen[k+pass]=(seen[k+pass]||0)+1;
+    const lv=pass?(st===4||cum[s][1]<tot[s][1]*.5?4:5):Math.min(3,seen[k+pass]);
+    const r=sim?[0,70,30]:[[45,40,15],[30,50,20],[20,60,20],[10,65,25],[10,65,25]][lv-1];
+    const min=hr*60,tt=Math.round(min*r[0]/100),ex=Math.round(min*r[1]/100);
+    if(!first[k])first[k]=date;
+    return{id:date+"-"+s,date,s,hr,c,k,lv,sim,tt,ex,rv:min-tt-ex,rev:[]}}).filter(Boolean);
+   const d={date,h,st,sim,ses};days.push(d);by[date]=d;
+  }
+ });
+ /* revisões: D+1, 7, 21, 60, 120 dentro das horas da própria disciplina */
+ const nx=[{},{},{}];
+ for(let i=days.length-1,last=[];i>=0;i--){days[i].ses.forEach(x=>last[x.s]=x);last.forEach((x,s)=>nx[s][days[i].date]=x)}
+ let nrev=0;
+ Object.entries(first).forEach(([k,d])=>{const s=+k[0];[1,7,21,60,120].forEach(n=>{const x=nx[s][iso(ts(d)+n*DAY)];if(x){x.rev.push({n:k.slice(2),d:n});nrev++}})});
+ return{days,by,first,sims,nrev};
+}
+const PLAN=build();
+const ALL=PLAN.days.flatMap(d=>d.ses);
+function checks(qs){
+ const sum=s=>ALL.filter(x=>x.s===s).reduce((n,x)=>n+x.hr,0),f=PLAN.first;
+ return[["577 dias gerados",PLAN.days.length===577],["Nenhuma data duplicada",new Set(PLAN.days.map(d=>d.date)).size===PLAN.days.length],
+ ["Cada dia soma exatamente o limite",PLAN.days.every(d=>d.ses.reduce((n,x)=>n+x.hr,0)===d.h)],
+ ["Matemática 700 h",sum(0)===700],["Física 700 h",sum(1)===700],["Química 275 h",sum(2)===275],["Total 1.675 h",sum(0)+sum(1)+sum(2)===1675],
+ ["Todos os microconteúdos da lista agendados",FLAT.every((l,s)=>l.every(c=>f[s+":"+c.n]))],
+ ["Trigonometria básica antes dos lançamentos",f["0:Razões trigonométricas"]<=f["1:Lançamentos"]],
+ ["Trigonometria básica antes da decomposição vetorial",f["0:Razões trigonométricas"]<=f["1:Decomposição vetorial"]],
+ ["Revisões distribuídas",PLAN.nrev>500],["Simulados de 17, 24 e 31/07/2027",["17","24","31"].every(d=>PLAN.by["2027-07-"+d].sim)],
+ ["Questões ligadas a módulos existentes",qs.every(q=>T[q.s].some(m=>m.n===q.mod))],
+ ["Cobertura conferida com o Anexo D do edital",false]];
+}
+
+/* ===== 3. ARMAZENAMENTO ===== */
+const KEY="ita2028",EMPTY={v:1,log:{},errors:[],qs:Q0,run:null};
+let canSave=true;
+const valid=d=>d&&d.v===1&&d.log&&Array.isArray(d.errors)&&Array.isArray(d.qs);
+function load(){try{const r=localStorage.getItem(KEY);if(!r)return EMPTY;const d=JSON.parse(r);if(valid(d))return d;canSave=false}catch(e){canSave=false}return EMPTY}
+
+/* ===== 4. INTERFACE ===== */
+const h=React.createElement,{useState,useEffect}=React;
+const Bar=(v,max,c)=>h("div",{className:"bar"},h("i",{style:{width:Math.min(100,max?v/max*100:0)+"%",background:c}}));
+const Sel=(v,set,opts)=>h("select",{value:v,onChange:e=>set(e.target.value)},opts.map(([a,b])=>h("option",{key:a,value:a},b)));
+const Btn=(t,f,on)=>h("button",{key:t,className:on?"on":"",onClick:f},t);
+const fmt=n=>(Math.round(n*10)/10).toLocaleString("pt-BR");
+const nowDate=()=>{const n=new Date();return iso(n-n.getTimezoneOffset()*6e4)};
+function mastery(st){const m={};ALL.forEach(x=>{const l=st.log[x.id];if(l&&l.tot){const a=m[x.k]||(m[x.k]={ok:0,tot:0,help:0,lv:0});a.ok+=+l.ok||0;a.tot+=+l.tot;a.help+=l.help?1:0;a.lv=Math.max(a.lv,x.lv)}});return m}
+function verdict(a){const p=a.ok/a.tot*100;return p<60?"reforçar fundamentos":p<80?"novas questões intermediárias":a.tot<10||a.help?"confirmar com questões inéditas sem ajuda":a.lv>=4?"domínio ITA (manter nas revisões)":"pode avançar"}
+
+function Session({x,st,up,open}){
+ const l=st.log[x.id]||{},run=st.run&&st.run.id===x.id,set=p=>up(s=>({...s,log:{...s.log,[x.id]:{...s.log[x.id],...p}}}));
+ const toggle=()=>up(s=>{let log=s.log;if(s.run){const id=s.run.id,a=log[id]||{};log={...log,[id]:{...a,min:(a.min||0)+(Date.now()-s.run.t)/6e4}}}return{...s,log,run:s.run&&s.run.id===x.id?null:{id:x.id,t:Date.now()}}});
+ const el=run?Math.floor((Date.now()-st.run.t)/1000):0,qs=st.qs.filter(q=>q.s===x.s&&q.mod===x.c.m&&!q.res);
+ const num=(k,label)=>h("label",null,label," ",h("input",{type:"number",min:0,value:l[k]!=null?Math.round(l[k]):"",onChange:e=>set({[k]:e.target.value===""?undefined:Math.max(0,+e.target.value)})}));
+ return h("div",{className:"box s"+x.s},
+  h("div",{className:"mut"},S[x.s]+", "+fmt(x.hr)+" h, nível "+x.lv+(x.sim?", simulado parcial":"")),
+  h("h3",null,x.c.m+": "+x.c.n),
+  h("div",null,x.sim?"Simulado parcial de exatas deste conteúdo e dos anteriores: "+x.ex+" min de prova e "+x.rv+" min de correção.":"Teoria "+x.tt+" min, exercícios "+x.ex+" min, correção e revisão "+x.rv+" min."),
+  x.rev.length>0&&h("div",null,h("b",null,"Revisar sem consultar: "),x.rev.map(r=>r.n+" (D+"+r.d+")").join("; ")),
+  h("details",{open},h("summary",null,"Detalhes e registro"),
+   h("p",null,"Objetivo: "+["explicar os conceitos e resolver exercícios básicos","combinar conceitos e manipular com segurança","resolver questões militares desafiadoras","resolver questões objetivas ITA/IME","redigir soluções e demonstrações completas"][x.lv-1]+"."),
+   h("p",null,"Pré-requisito: "+(x.c.pre||"módulos anteriores")+". Material: "+MAT[x.s]+"."),
+   h("p",null,"Critério de domínio: ao menos 80% em 10 ou mais questões inéditas, sem dicas."),
+   h("p",null,"Questões: "+(qs.length?qs.map(q=>q.inst+" "+q.ano+" q."+q.num).join(", "):"nenhuma liberada no banco para este módulo; use suas listas ou "),h("a",{href:"https://vestibular.ita.br/provas.htm",target:"_blank",rel:"noreferrer"},"provas do ITA")),
+   h("div",{className:"row"},["Teoria","Exercícios","Revisão"].map((t,i)=>h("label",{key:t},h("input",{type:"checkbox",checked:!!(l.ck||[])[i],onChange:e=>{const ck=[...(l.ck||[])];ck[i]=e.target.checked;set({ck})}}),t))),
+   h("div",{className:"row"},Btn(run?"Parar cronômetro":"Iniciar cronômetro",toggle,run),run&&h("b",null,Math.floor(el/60)+":"+String(el%60).padStart(2,"0")),num("min","Minutos líquidos"),num("ok","Acertos"),num("tot","Questões"),
+    h("label",null,h("input",{type:"checkbox",checked:!!l.help,onChange:e=>set({help:e.target.checked})}),"usei dicas"),
+    h("label",null,h("input",{type:"checkbox",checked:!!l.done,onChange:e=>set({done:e.target.checked})}),h("b",null,"Concluída"))),
+   +l.ok>+l.tot&&h("p",{className:"bad"},"Há mais acertos do que questões."),
+   h("textarea",{rows:2,placeholder:"Anotações (inclua links de videoaulas)",value:l.note||"",onChange:e=>set({note:e.target.value})})));
+}
+
+function App(){
+ const[st,setSt]=useState(load),[tab,setTab]=useState("Painel"),[,tick]=useState(0);
+ const today=nowDate(),clamp=d=>d<"2027-01-02"?"2027-01-02":d>"2028-07-31"?"2028-07-31":d;
+ const[date,setDate]=useState(clamp(today)),[view,setView]=useState("mês"),[fs,setFs]=useState("all"),[fl,setFl]=useState("all"),[fd,setFd]=useState("all");
+ const[txt,setTxt]=useState(""),[msg,setMsg]=useState(""),[pend,setPend]=useState(null),[err,setErr]=useState({s:"0",topic:"",type:ERR[0],note:""}),[nq,setNq]=useState({inst:"ITA",ano:"",num:"",s:"0",mod:T[0][0].n});
+ const up=f=>setSt(f);
+ useEffect(()=>{if(canSave)try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){setMsg("O navegador não salvou. Exporte um backup.")}},[st]);
+ useEffect(()=>{if(!st.run)return;const i=setInterval(()=>tick(n=>n+1),1000);return()=>clearInterval(i)},[st.run]);
+ const go=d=>{setDate(clamp(d));setTab("Calendário")};
+ const done=x=>!!(st.log[x.id]||{}).done,m=mastery(st);
+ const match=x=>(fs==="all"||x.s==+fs)&&(fl==="all"||x.lv==+fl)&&(fd==="all"||done(x)===(fd==="ok"));
+ let body;
+ if(tab==="Painel"){
+  const real=s=>ALL.reduce((n,x)=>n+(x.s===s?((st.log[x.id]||{}).min||0)/60:0),0),r=[0,1,2].map(real),R=r[0]+r[1]+r[2];
+  const ms=Object.values(m),ok=ms.reduce((n,a)=>n+a.ok,0),q=ms.reduce((n,a)=>n+a.tot,0);
+  const late=ALL.filter(x=>x.date<today&&!done(x)),weak=Object.entries(m).filter(([,a])=>a.ok/a.tot<.8).sort((a,b)=>a[1].ok/a[1].tot-b[1].ok/b[1].tot).slice(0,6);
+  const sims=[...PLAN.sims].sort().filter(d=>d>=today).slice(0,4),revs=ALL.filter(x=>x.date>=today&&x.rev.length).slice(0,4);
+  body=[h("div",{className:"box",key:1},h("h2",null,Math.max(0,Math.round((ts("2028-07-31")-ts(today))/DAY))+" dias até 31/07/2028"),
+    h("div",{className:"strip"},PLAN.days.map(d=>h("b",{key:d.date,title:br(d.date),onClick:()=>go(d.date),style:d.ses.every(done)?{background:"var(--q)"}:d.date===today?{background:"var(--ink)"}:d.sim?{background:"var(--mut)"}:null}))),
+    h("div",{className:"mut"},"Um quadrado por dia: verde é concluído, cinza escuro é simulado.")),
+   h("div",{className:"box",key:2},h("b",null,fmt(R)+" h realizadas de 1.675 h; restam "+fmt(Math.max(0,1675-R))+" h"),Bar(R,1675,"var(--ink)"),
+    S.map((n,i)=>h("div",{key:n},n+": "+fmt(r[i])+" de "+[700,700,275][i]+" h",Bar(r[i],[700,700,275][i],C[i]))),
+    h("p",null,"Média de acertos: "+(q?Math.round(ok/q*100)+"% em "+q+" questões":"ainda sem questões registradas"))),
+   late.length>0&&h("div",{className:"box",key:3},h("b",null,late.length+" sessões atrasadas. "),Btn("Abrir a mais antiga",()=>go(late[0].date)),h("div",{className:"mut"},"Nada é apagado nem remanejado automaticamente.")),
+   h("div",{className:"box",key:4},h("h3",null,"Conteúdos com maior dificuldade"),weak.length?weak.map(([k,a])=>h("div",{key:k},S[k[0]]+": "+k.slice(2)+", "+Math.round(a.ok/a.tot*100)+"%: "+verdict(a))):h("div",{className:"mut"},"Registre acertos nas sessões para ver recomendações."),
+    h("h3",null,"Próximas revisões"),revs.map(x=>h("div",{key:x.id},br(x.date)+": "+x.rev.map(v=>v.n).join(", "))),
+    h("h3",null,"Próximos simulados"),h("div",{className:"row"},sims.map(d=>Btn(br(d),()=>go(d))))),
+   h("div",{className:"box",key:5},h("b",null,"Português, Redação e Inglês não estão nas 1.675 h. "),"Pelo edital ITA 2027, são exigidos 5 acertos em 12 também em Inglês na 1ª fase; na 2ª fase, Redação abaixo de 4 ou até 5 acertos em 15 de Português eliminam.")];
+ }else if(tab==="Calendário"){
+  const t=ts(date),w=new Date(t).getUTCDay(),ym=date.slice(0,7),first=ts(ym+"-01");
+  const list=view==="dia"?[date]:view==="semana"?[0,1,2,3,4,5,6].map(i=>iso(t+(i-w)*DAY)):[];
+  const step=n=>{if(view!=="mês")return setDate(clamp(iso(t+n*(view==="dia"?1:7)*DAY)));const d=new Date(first);d.setUTCMonth(d.getUTCMonth()+n);setDate(clamp(iso(+d)))};
+  body=[h("div",{className:"row",key:"c"},["dia","semana","mês"].map(v=>Btn(v,()=>setView(v),view===v)),Btn("Anterior",()=>step(-1)),h("input",{type:"date",min:"2027-01-02",max:"2028-07-31",value:date,onChange:e=>e.target.value&&setDate(clamp(e.target.value))}),Btn("Próximo",()=>step(1)),
+    Sel(fs,setFs,[["all","Todas as disciplinas"],...S.map((n,i)=>[i,n])]),Sel(fl,setFl,[["all","Todos os níveis"],...[1,2,3,4,5].map(n=>[n,"Nível "+n])]),Sel(fd,setFd,[["all","Todo status"],["ok","Concluídas"],["no","Pendentes"]])),
+   view==="mês"&&h("div",{className:"cal",key:"m"},["D","S","T","Q","Q","S","S"].map((d,i)=>h("div",{key:"h"+i},d)),Array.from({length:new Date(first).getUTCDay()},(_,i)=>h("span",{key:"e"+i})),
+    PLAN.days.filter(d=>d.date.startsWith(ym)).map(d=>h("button",{key:d.date,className:d.date===date?"on":"",onClick:()=>setDate(d.date),onDoubleClick:()=>setView("dia")},+d.date.slice(8),d.sim?" S":"",h("br"),d.ses.filter(match).map(x=>h("span",{key:x.id,className:"dot",style:{background:C[x.s],opacity:done(x)?.35:1}})),h("br"),fmt(d.h)+"h"))),
+   (view==="mês"?[date]:list).map(d=>PLAN.by[d]&&h("section",{key:d},h("h2",null,br(d)+" ("+fmt(PLAN.by[d].h)+" h líquidas)"),h("div",{className:"mut"},"Faça pausas de 10 a 15 min entre os blocos; elas não contam como estudo."),
+    PLAN.by[d].ses.filter(match).map(x=>h(Session,{key:x.id,x,st,up,open:view==="dia"}))))];
+ }else if(tab==="Conteúdos"){
+  body=S.map((n,s)=>h("div",{className:"box s"+s,key:n},h("h2",null,n),T[s].map((mod,j)=>h("details",{key:mod.n},h("summary",null,mod.n+(j?" (após "+T[s][j-1].n+")":"")),mod.l.map(c=>{const k=s+":"+c,a=m[k];return h("div",{key:c,className:"row"},Btn(br(PLAN.first[k]||""),()=>go(PLAN.first[k])),c,h("span",{className:"mut"},a?Math.round(a.ok/a.tot*100)+"%: "+verdict(a):"pendente"))})))));
+ }else if(tab==="Erros"){
+  const count={};st.errors.forEach(e=>count[e.topic]=(count[e.topic]||0)+1);
+  const F=(k,v)=>setErr({...err,[k]:v});
+  body=[h("div",{className:"box",key:"f"},h("h2",null,"Registrar erro"),h("div",{className:"row"},Sel(err.s,v=>F("s",v),S.map((n,i)=>[i,n])),h("input",{placeholder:"Microconteúdo ou questão",value:err.topic,onChange:e=>F("topic",e.target.value)}),Sel(err.type,v=>F("type",v),ERR.map(e=>[e,e]))),
+    h("textarea",{rows:3,placeholder:"O que aconteceu e como resolver da próxima vez",value:err.note,onChange:e=>F("note",e.target.value)}),
+    Btn("Salvar erro",()=>{if(!err.topic.trim())return setMsg("Informe o conteúdo.");up(s=>({...s,errors:[{...err,date:today,id:Date.now()},...s.errors]}));F("topic","");setMsg("Erro salvo.")})),
+   h("div",{className:"box",key:"r"},h("h3",null,"Revisão direcionada (erros repetidos)"),Object.entries(count).filter(([,n])=>n>1).map(([k,n])=>h("div",{key:k},k+": "+n+" erros; refaça sem consulta e reveja o pré-requisito."))),
+   st.errors.map(e=>h("div",{className:"box s"+e.s,key:e.id},h("b",null,e.topic),h("div",{className:"mut"},br(e.date)+", erro: "+e.type),e.note,h("div",null,Btn("Excluir",()=>up(s=>({...s,errors:s.errors.filter(x=>x.id!==e.id)}))))))];
+ }else if(tab==="Questões"){
+  const F=(k,v)=>setNq({...nq,[k]:v,...(k==="s"?{mod:T[v][0].n}:{})});
+  body=[h("p",{key:"p",className:"mut"},"Questões reservadas ficam fora das recomendações, para os simulados. As iniciais ainda não foram conferidas nos cadernos."),
+   h("div",{className:"box row",key:"a"},Sel(nq.inst,v=>F("inst",v),[["ITA","ITA"],["IME","IME"],["Outra","Outra"]]),["ano","num"].map(k=>h("input",{key:k,placeholder:k==="ano"?"Ano":"Número",value:nq[k],onChange:e=>F(k,e.target.value)})),Sel(nq.s,v=>F("s",v),S.map((n,i)=>[i,n])),Sel(nq.mod,v=>F("mod",v),T[nq.s].map(x=>[x.n,x.n])),
+    Btn("Adicionar questão",()=>{if(!nq.ano||!nq.num)return setMsg("Informe ano e número.");if(st.qs.some(q=>q.inst===nq.inst&&q.ano==nq.ano&&q.num==nq.num&&q.s==nq.s))return setMsg("Questão já cadastrada.");up(s=>({...s,qs:[...s.qs,{...nq,s:+nq.s,id:"q"+Date.now(),res:false,status:"pendente",nota:""}]}));setMsg("Questão adicionada.")})),
+   st.qs.map(q=>{const set=p=>up(s=>({...s,qs:s.qs.map(y=>y.id===q.id?{...y,...p}:y)}));return h("div",{className:"box s"+q.s,key:q.id},h("b",null,q.inst+" "+q.ano+", "+(q.fase?q.fase+" fase, ":"")+"questão "+q.num),h("div",null,S[q.s]+": "+q.mod),
+    h("div",{className:"row"},Sel(q.status,v=>set({status:v}),["pendente","acertou","errou","dominada"].map(a=>[a,a])),h("label",null,h("input",{type:"checkbox",checked:q.res,onChange:e=>set({res:e.target.checked})}),"reservada")),
+    h("input",{style:{width:"100%",boxSizing:"border-box"},placeholder:"Gabarito, página, link, tempo, observações",value:q.nota,onChange:e=>set({nota:e.target.value})}))})];
+ }else{
+  const save=async()=>{const data=JSON.stringify(st);setTxt(data);try{const d=window.claude&&await window.claude.use("downloads");if(!d)return setMsg("Download indisponível: copie o texto abaixo.");await d.save({filename:"ita2028-backup-"+today+".json",data});setMsg("Backup exportado.")}catch(e){setMsg("Não foi salvo. Copie o texto abaixo.")}};
+  const read=s=>{try{const d=JSON.parse(s);if(!valid(d))throw 0;setPend(d);setMsg("Backup lido. Confirme para substituir o progresso atual.")}catch(e){setPend(null);setMsg("Arquivo inválido: use um backup exportado por esta plataforma.")}};
+  body=[h("div",{className:"box",key:"b"},h("h2",null,"Backup"),h("div",{className:"row"},Btn("Exportar JSON",save),h("label",null,"Importar arquivo ",h("input",{type:"file",accept:".json",onChange:e=>{const f=e.target.files[0];f&&f.text().then(read)}}))),
+    h("textarea",{rows:4,placeholder:"Ou cole aqui o JSON de um backup",value:txt,onChange:e=>setTxt(e.target.value)}),h("div",{className:"row"},Btn("Ler texto colado",()=>read(txt)),pend&&Btn("Confirmar substituição",()=>{canSave=true;setSt(pend);setPend(null);setMsg("Progresso restaurado.")}))),
+   h("div",{className:"box",key:"v"},h("h2",null,"Validação automática"),checks(st.qs).map(([n,ok])=>h("div",{key:n,className:ok?"":"bad"},(ok?"✓ ":"Pendente: ")+n)))];
+ }
+ return h(React.Fragment,null,h("h1",null,"Projeto ITA 2028"),h("nav",null,["Painel","Calendário","Conteúdos","Questões","Erros","Dados"].map(t=>Btn(t,()=>{setTab(t);setMsg("")},tab===t))),
+  !canSave&&h("p",{className:"bad"},"Não foi possível ler os dados salvos. Nada será sobrescrito; importe um backup em Dados."),
+  msg&&h("p",{role:"status"},msg),body);
+}
+ReactDOM.createRoot(document.getElementById("app")).render(h(App));
+</script></body></html>
